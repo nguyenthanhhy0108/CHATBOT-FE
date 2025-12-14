@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import {
   ChevronDown,
@@ -25,13 +26,14 @@ interface SidebarContentProps {
 }
 
 export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
+  const t = useTranslations('sidebar')
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const { data, isLoading } = useConversations()
   const createMutation = useCreateConversation()
   const deleteMutation = useDeleteConversation()
 
   const handleNewChat = () => {
-    createMutation.mutate('New Chat')
+    createMutation.mutate(t('newChat'))
     if (onClose) {
       onClose()
     }
@@ -39,7 +41,7 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
 
   const handleDelete = (e: React.MouseEvent, id: string) => {
     e.stopPropagation()
-    if (confirm('Are you sure you want to delete this conversation?')) {
+    if (confirm(t('confirmDelete'))) {
       deleteMutation.mutate(id)
     }
   }
@@ -61,14 +63,14 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
             'w-full flex items-center px-3 py-2.5 rounded-lg hover:bg-accent transition-colors text-sm font-medium text-foreground disabled:opacity-50 disabled:cursor-not-allowed',
             isCollapsed ? 'justify-center' : 'gap-3'
           )}
-          title="New chat"
+          title={t('newChat')}
         >
           {createMutation.isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <Plus className="h-4 w-4" />
           )}
-          {!isCollapsed && <span>New chat</span>}
+          {!isCollapsed && <span>{t('newChat')}</span>}
         </button>
         
         <button 
@@ -76,10 +78,10 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
             'w-full flex items-center px-3 py-2.5 rounded-lg hover:bg-accent transition-colors text-sm text-foreground',
             isCollapsed ? 'justify-center' : 'gap-3'
           )}
-          title="Search chats"
+          title={t('searchChats')}
         >
           <Search className="h-4 w-4" />
-          {!isCollapsed && <span>Search chats</span>}
+          {!isCollapsed && <span>{t('searchChats')}</span>}
         </button>
         
         <button 
@@ -87,10 +89,10 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
             'w-full flex items-center px-3 py-2.5 rounded-lg hover:bg-accent transition-colors text-sm text-foreground',
             isCollapsed ? 'justify-center' : 'gap-3'
           )}
-          title="Library"
+          title={t('library')}
         >
           <Library className="h-4 w-4" />
-          {!isCollapsed && <span>Library</span>}
+          {!isCollapsed && <span>{t('library')}</span>}
         </button>
         
         <button 
@@ -98,10 +100,10 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
             'w-full flex items-center px-3 py-2.5 rounded-lg hover:bg-accent transition-colors text-sm text-foreground',
             isCollapsed ? 'justify-center' : 'gap-3'
           )}
-          title="Projects"
+          title={t('projects')}
         >
           <Folder className="h-4 w-4" />
-          {!isCollapsed && <span>Projects</span>}
+          {!isCollapsed && <span>{t('projects')}</span>}
         </button>
       </div>
 
@@ -110,7 +112,7 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
         {!isCollapsed && (
           <div className="px-3 py-2">
             <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Your chats
+              {t('yourChats')}
             </h2>
           </div>
         )}
@@ -145,7 +147,7 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
                   <button
                     onClick={(e) => handleDelete(e, conversation.id)}
                     className="absolute right-2 p-1.5 rounded hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors"
-                    title="Delete conversation"
+                    title={t('deleteConversation')}
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -156,9 +158,9 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
         ) : !isCollapsed ? (
           <div className="flex flex-col items-center justify-center p-8 text-center">
             <MessageSquare className="h-8 w-8 text-muted-foreground mb-2" />
-            <p className="text-sm text-muted-foreground">No conversations yet</p>
+            <p className="text-sm text-muted-foreground">{t('noConversationsYet')}</p>
             <p className="text-xs text-muted-foreground mt-1">
-              Start a new chat to begin
+              {t('startNewChat')}
             </p>
           </div>
         ) : null}
@@ -177,13 +179,13 @@ export function SidebarContent({ isCollapsed, onClose }: SidebarContentProps) {
             <>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-foreground truncate">
-                  User Name
+                  {t('userName')}
                 </p>
-                <p className="text-xs text-muted-foreground">Free</p>
+                <p className="text-xs text-muted-foreground">{t('free')}</p>
               </div>
               <div className="flex items-center gap-1">
-                <button className="px-2 py-1 text-xs font-medium text-foreground hover:bg-accent rounded transition-colors" title="Upgrade account">
-                  Upgrade
+                <button className="px-2 py-1 text-xs font-medium text-foreground hover:bg-accent rounded transition-colors" title={t('upgradeAccount')}>
+                  {t('upgrade')}
                 </button>
                 <ChevronDown className="h-4 w-4 text-muted-foreground" />
               </div>

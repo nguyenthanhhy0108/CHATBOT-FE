@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { PanelLeftClose, PanelRightClose } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -8,6 +9,7 @@ import { SidebarContent } from './sidebar-content'
 import { cn } from '@/lib/utils'
 
 export default function SidebarDesktop() {
+  const t = useTranslations('sidebar')
   const { isCollapsed, toggleCollapse } = useSidebar()
   const [isLogoHovered, setIsLogoHovered] = useState(false)
 
@@ -26,7 +28,7 @@ export default function SidebarDesktop() {
           onClick={isCollapsed ? toggleCollapse : undefined}
           onMouseEnter={() => isCollapsed && setIsLogoHovered(true)}
           onMouseLeave={() => isCollapsed && setIsLogoHovered(false)}
-          title={isCollapsed ? (isLogoHovered ? 'Expand sidebar' : 'MMLAB Logo') : 'MMLAB Logo'}
+          title={isCollapsed ? (isLogoHovered ? t('expandSidebar') : t('mmlabLogo')) : t('mmlabLogo')}
         >
           {isCollapsed && isLogoHovered ? (
             <PanelRightClose className="h-5 w-5 text-foreground" />
@@ -44,8 +46,8 @@ export default function SidebarDesktop() {
           <button
             onClick={toggleCollapse}
             className="p-2 rounded-lg hover:bg-accent transition-colors"
-            aria-label="Collapse sidebar"
-            title="Collapse sidebar"
+            aria-label={t('collapseSidebar')}
+            title={t('collapseSidebar')}
           >
             <PanelLeftClose className="h-5 w-5 text-foreground" />
           </button>

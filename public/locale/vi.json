@@ -1,0 +1,64 @@
+{
+  "common": {
+    "welcome": "Chào mừng",
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công"
+  },
+  "header": {
+    "chatbot": "Chatbot",
+    "toggleSidebar": "Chuyển đổi thanh bên",
+    "closeSidebar": "Đóng thanh bên",
+    "openSidebar": "Mở thanh bên",
+    "settings": "Cài đặt",
+    "changeLanguage": "Thay đổi ngôn ngữ"
+  },
+  "error": {
+    "title": "Đã xảy ra lỗi!",
+    "message": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại.",
+    "errorId": "Mã lỗi",
+    "tryAgain": "Thử lại",
+    "goHome": "Về trang chủ"
+  },
+  "loading": {
+    "title": "Đang tải...",
+    "message": "Vui lòng đợi trong khi chúng tôi tải trang"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "message": "Trang bạn đang tìm kiếm không tồn tại hoặc đã được di chuyển.",
+    "goHome": "Về trang chủ",
+    "goToChat": "Đi đến Chat",
+    "goToHomePage": "Về trang chủ",
+    "goToChatPage": "Đi đến trang Chat"
+  },
+  "chat": {
+    "initialTitle": "Chúng ta nên bắt đầu từ đâu?",
+    "initialDescription": "Hỏi bất cứ điều gì về UIT và các chương trình học tại UIT",
+    "askAnything": "Hỏi bất cứ điều gì",
+    "noMessagesYet": "Chưa có tin nhắn nào",
+    "startConversation": "Bắt đầu cuộc trò chuyện bằng cách gửi tin nhắn bên dưới"
+  },
+  "locale": {
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  },
+  "sidebar": {
+    "newChat": "Cuộc trò chuyện mới",
+    "searchChats": "Tìm kiếm cuộc trò chuyện",
+    "library": "Thư viện",
+    "projects": "Dự án",
+    "yourChats": "Cuộc trò chuyện của bạn",
+    "noConversationsYet": "Chưa có cuộc trò chuyện nào",
+    "startNewChat": "Bắt đầu cuộc trò chuyện mới để bắt đầu",
+    "deleteConversation": "Xóa cuộc trò chuyện",
+    "confirmDelete": "Bạn có chắc chắn muốn xóa cuộc trò chuyện này không?",
+    "userName": "Tên người dùng",
+    "free": "Miễn phí",
+    "upgrade": "Nâng cấp",
+    "upgradeAccount": "Nâng cấp tài khoản",
+    "collapseSidebar": "Thu gọn thanh bên",
+    "expandSidebar": "Mở rộng thanh bên",
+    "mmlabLogo": "Logo MMLAB"
+  }
+}

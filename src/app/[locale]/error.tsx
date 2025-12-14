@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
-import { Button } from "../components/ui/button";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { Button } from "../../components/ui/button";
 import { cn } from "@/lib/utils";
 
 export default function Error({
@@ -12,6 +13,8 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations('error');
+  
   useEffect(() => {
     // Log the error to an error reporting service
     console.error(error);
@@ -37,23 +40,23 @@ export default function Error({
             </svg>
           </div>
           <h2 className={cn("text-3xl font-semibold text-foreground")}>
-            Something went wrong!
+            {t('title')}
           </h2>
           <p className={cn("max-w-md text-lg leading-8 text-muted-foreground")}>
-            {error.message || "An unexpected error occurred. Please try again."}
+            {error.message || t('message')}
           </p>
           {error.digest && (
             <p className={cn("text-xs text-muted-foreground")}>
-              Error ID: {error.digest}
+              {t('errorId')}: {error.digest}
             </p>
           )}
         </div>
         <div className={cn("flex flex-col gap-4 sm:flex-row")}>
-          <Button onClick={reset} variant="default" size="lg" title="Try again">
-            Try Again
+          <Button onClick={reset} variant="default" size="lg" title={t('tryAgain')}>
+            {t('tryAgain')}
           </Button>
-          <Button asChild variant="outline" size="lg" title="Go to home page">
-            <Link href="/">Go Home</Link>
+          <Button asChild variant="outline" size="lg" title={t('goHome')}>
+            <Link href="/">{t('goHome')}</Link>
           </Button>
         </div>
       </main>

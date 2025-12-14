@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { ChatContainer } from "@/features/chat/components/chat-container";
 import { ChatInput } from "@/features/chat/components/chat-input";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Loader2, Mic, Plus, Send } from "lucide-react";
 
@@ -12,13 +13,15 @@ interface InitialChatBoxProps {
 }
 
 export function InitialChatBox({ onSubmit, isLoading }: InitialChatBoxProps) {
+  const t = useTranslations('chat');
+  
   return (
     <div
       className="md:pt-[10%] pt-[30%]"
     >
       <ChatContainer.Empty 
-        title="Where should we begin?"
-        description="Ask anything about UIT academy and its programs"
+        title={t('initialTitle')}
+        description={t('initialDescription')}
       />
       <div className="flex items-center justify-center w-full flex-1 pb-8 px-4">
         <div className="w-full max-w-4xl">
@@ -33,7 +36,7 @@ export function InitialChatBox({ onSubmit, isLoading }: InitialChatBoxProps) {
                 <Plus className="h-5 w-5" />
               </Button>
               <ChatInput.Field 
-                placeholder="Ask anything"
+                placeholder={t('askAnything')}
                 className={cn(
                   "pl-10 pr-24 h-14 rounded-lg text-base w-full",
                   "bg-muted/50 border-border"
