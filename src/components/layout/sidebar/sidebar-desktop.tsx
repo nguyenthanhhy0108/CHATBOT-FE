@@ -6,9 +6,14 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { useSidebar } from './sidebar-context'
 import { SidebarContent } from './sidebar-content'
+import type { ChatSession } from '@/features/chat/queries/use-chat-sessions'
 import { cn } from '@/lib/utils'
 
-export default function SidebarDesktop() {
+interface SidebarDesktopProps {
+  sessions: ChatSession[]
+}
+
+export default function SidebarDesktop({ sessions }: SidebarDesktopProps) {
   const t = useTranslations('sidebar')
   const { isCollapsed, toggleCollapse } = useSidebar()
   const [isLogoHovered, setIsLogoHovered] = useState(false)
@@ -54,7 +59,7 @@ export default function SidebarDesktop() {
         )}
       </div>
 
-      <SidebarContent isCollapsed={isCollapsed} />
+      <SidebarContent isCollapsed={isCollapsed} sessions={sessions} />
     </aside>
   )
 }

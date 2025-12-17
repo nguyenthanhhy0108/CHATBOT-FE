@@ -5,8 +5,13 @@ import { useEffect } from 'react'
 import { useSidebar } from './sidebar-context'
 import { SidebarContent } from './sidebar-content'
 import { cn } from '@/lib/utils'
+import type { ChatSession } from '@/features/chat/queries/use-chat-sessions'
 
-export default function SidebarMobile() {
+interface SidebarMobileProps {
+  sessions: ChatSession[]
+}
+
+export default function SidebarMobile({ sessions }: SidebarMobileProps) {
   const { isOpen, close } = useSidebar()
 
   // Close sidebar when clicking outside on mobile
@@ -55,7 +60,7 @@ export default function SidebarMobile() {
           'transform transition-transform duration-300 ease-in-out',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
-      >
+        >
         <div className="h-14 w-full flex items-center px-2 border-b border-border">
           <button className="flex items-center pl-3">
             <Image 
@@ -68,7 +73,7 @@ export default function SidebarMobile() {
           </button>
         </div>
 
-        <SidebarContent isCollapsed={false} onClose={close} />
+        <SidebarContent isCollapsed={false} onClose={close} sessions={sessions} />
       </aside>
     </>
   )
