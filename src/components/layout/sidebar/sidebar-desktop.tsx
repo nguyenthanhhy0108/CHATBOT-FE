@@ -1,13 +1,13 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import type { ChatSession } from '@/features/chat/queries/internal/use-chat-sessions'
+import { cn } from '@/lib/utils'
 import { PanelLeftClose, PanelRightClose } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useState } from 'react'
-import { useSidebar } from './sidebar-context'
 import { SidebarContent } from './sidebar-content'
-import type { ChatSession } from '@/features/chat/queries/use-chat-sessions'
-import { cn } from '@/lib/utils'
+import { useSidebar } from './sidebar-context'
 
 interface SidebarDesktopProps {
   sessions: ChatSession[]
@@ -15,7 +15,7 @@ interface SidebarDesktopProps {
 
 export default function SidebarDesktop({ sessions }: SidebarDesktopProps) {
   const t = useTranslations('sidebar')
-  const { isCollapsed, toggleCollapse } = useSidebar()
+  const { isCollapsed, toggleCollapse, navigate } = useSidebar()
   const [isLogoHovered, setIsLogoHovered] = useState(false)
 
   return (
@@ -29,8 +29,8 @@ export default function SidebarDesktop({ sessions }: SidebarDesktopProps) {
     >
       <div className="h-14 w-full flex items-center justify-between px-2 border-b border-border relative">
         <button 
-          className={cn('flex items-center transition-all', isCollapsed ? 'justify-center w-full' : 'pl-3')}
-          onClick={isCollapsed ? toggleCollapse : undefined}
+          className={cn('flex items-center transition-all hover:cursor-pointer', isCollapsed ? 'justify-center w-full' : 'pl-3')}
+          onClick={isCollapsed ? toggleCollapse : () => navigate('/chat')}
           onMouseEnter={() => isCollapsed && setIsLogoHovered(true)}
           onMouseLeave={() => isCollapsed && setIsLogoHovered(false)}
           title={isCollapsed ? (isLogoHovered ? t('expandSidebar') : t('mmlabLogo')) : t('mmlabLogo')}

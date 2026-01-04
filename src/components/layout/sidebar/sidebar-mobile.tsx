@@ -1,18 +1,18 @@
 'use client'
 
+import type { ChatSession } from '@/features/chat/queries/internal/use-chat-sessions'
+import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import { useEffect } from 'react'
-import { useSidebar } from './sidebar-context'
 import { SidebarContent } from './sidebar-content'
-import { cn } from '@/lib/utils'
-import type { ChatSession } from '@/features/chat/queries/use-chat-sessions'
+import { useSidebar } from './sidebar-context'
 
 interface SidebarMobileProps {
   sessions: ChatSession[]
 }
 
 export default function SidebarMobile({ sessions }: SidebarMobileProps) {
-  const { isOpen, close } = useSidebar()
+  const { isOpen, close, navigate } = useSidebar()
 
   // Close sidebar when clicking outside on mobile
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function SidebarMobile({ sessions }: SidebarMobileProps) {
         )}
         >
         <div className="h-14 w-full flex items-center px-2 border-b border-border">
-          <button className="flex items-center pl-3">
+          <button className="flex items-center pl-3 hover:cursor-pointer" onClick={() => navigate('/chat')}>
             <Image 
               src="https://mmlab.uit.edu.vn/img/logo.svg" 
               alt="MMLAB LOGO" 

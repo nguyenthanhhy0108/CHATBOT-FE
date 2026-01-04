@@ -1,13 +1,5 @@
+import { createChatSession, getChatSessions } from '@/action/internal/chat-session-actions'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { createChatSession, getChatSessions } from '@/action/chat-session-actions'
-
-export type ChatSession = {
-  id: string
-  title: string
-  userId: string
-  createdAt?: string
-  updatedAt?: string
-}
 
 export const CHAT_SESSIONS_QUERY_KEY = ['chat-sessions'] as const
 

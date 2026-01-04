@@ -6,22 +6,32 @@ import { ChatInput } from "@/features/chat/components/chat-input";
 import { ChatMessage } from "@/features/chat/components/chat-message";
 import { cn } from "@/lib/utils";
 import { Loader2, Mic, Plus, Send } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 interface ChatBoxProps {
-  messages: Array<{ role: 'user' | 'assistant'; content: string }>;
+  messages: Array<{ role: 'user' | 'assistant'; content: string; urls: string[] }>;
   onSubmit: (value: string) => void;
   isLoading: boolean;
 }
 
 export function ChatBox({ messages, onSubmit, isLoading }: ChatBoxProps) {
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  console.log('ChatBox messages', messages);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isLoading]);
+
   return (
     <div className="relative flex flex-col h-[calc(100vh-3.5rem)]">
-      <ChatContainer.Messages >
+      <ChatContainer.Messages>
         {messages.map((message, index) => (
           <ChatMessage key={index} role={message.role}>
             <ChatMessage.Content>
               <ChatMessage.Bubble>
                 <ChatMessage.Text>{message.content}</ChatMessage.Text>
+                <ChatMessage.Urls>{message.urls}</ChatMessage.Urls>
               </ChatMessage.Bubble>
             </ChatMessage.Content>
           </ChatMessage>
@@ -31,7 +41,9 @@ export function ChatBox({ messages, onSubmit, isLoading }: ChatBoxProps) {
             <ChatMessage.Loading />
           </ChatMessage>
         )}
+        <div ref={messagesEndRef} />
       </ChatContainer.Messages>
+      
       <div className="flex items-center justify-center w-full pb-8 px-4 mt-auto">
         <div className="w-full max-w-4xl">
           <ChatInput onSubmit={onSubmit} isLoading={isLoading} className="relative justify-center border-0 bg-transparent p-0">
@@ -61,10 +73,11 @@ export function ChatBox({ messages, onSubmit, isLoading }: ChatBoxProps) {
                   <Mic className="h-5 w-5" />
                 </Button>
                 <Button
-                  type="button"
+                  type="submit"
                   variant="default"
                   size="icon"
                   className="shrink-0 rounded-full"
+                  disabled={isLoading}
                 >
                   {
                     isLoading 
@@ -85,4 +98,3 @@ export function ChatBox({ messages, onSubmit, isLoading }: ChatBoxProps) {
     </div>
   );
 }
-

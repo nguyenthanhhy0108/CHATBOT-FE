@@ -1,6 +1,7 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useChatSessions, useCreateChatSession } from '@/features/chat/queries/internal/use-chat-sessions'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import {
   ChevronDown,
@@ -10,13 +11,10 @@ import {
   MessageSquare,
   Plus,
   Search,
-  Trash2,
   User
 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { useChatSessions, useCreateChatSession } from '@/features/chat/queries/use-chat-sessions'
-import { useRouter } from '@/i18n/navigation'
-import { usePathname } from '@/i18n/navigation'
 
 type SidebarChatSession = {
   id: string
@@ -37,22 +35,17 @@ export function SidebarContent({ isCollapsed, onClose, sessions }: SidebarConten
   const { data: chatSessions, isLoading } = useChatSessions()
   const createChatSessionMutation = useCreateChatSession()
 
-  // 如果当前还没有任何会话（首屏初始对话状态），禁用「新建对话」按钮
   const hasAnySession =
     (sessions && sessions.length > 0) ||
     (chatSessions && chatSessions.length > 0)
 
-  // 如果当前正停留在“新建对话”页面（无 sessionId），禁用新建按钮，避免重复进入
   const pathParts = pathname.split('/').filter(Boolean) // e.g. ['en','chat'] or ['en','chat','123']
   const isOnChatRoot = pathParts[1] === 'chat' && pathParts.length === 2
 
   const disableNewChat = isOnChatRoot || (!hasAnySession && !isLoading)
 
   const handleNewChat = () => {
-    createChatSessionMutation.mutate(t('newChat'))
-    if (onClose) {
-      onClose()
-    }
+    router.push(`/chat`)
   }
 
   const handleConversationClick = (sessionId: string) => {

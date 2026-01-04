@@ -2,10 +2,18 @@
 
 import { cn } from '@/lib/utils'
 import { Loader2, MessageSquare } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { useChatContainerContext } from './context'
 
-export function ChatContainerMessages({ children, className }: { children: React.ReactNode; className?: string }) {
+export function ChatContainerMessages({ children, className, ref }: { children: React.ReactNode; className?: string; ref?: React.RefObject<HTMLDivElement> }) {
   const { isLoading, isEmpty } = useChatContainerContext()
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [isLoading]);
 
   if (isLoading) {
     return (
@@ -28,7 +36,7 @@ export function ChatContainerMessages({ children, className }: { children: React
   }
 
   return (
-    <div className={cn('flex-1 overflow-y-auto p-4 space-y-4', className)}>
+    <div className={cn('flex-1 overflow-y-auto p-4 space-y-4', className)} ref={ref}>
       {children}
     </div>
   )

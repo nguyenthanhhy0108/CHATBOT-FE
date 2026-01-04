@@ -60,5 +60,9 @@
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
     "mmlabLogo": "MMLAB Logo"
+  },
+  "chatUrls": {
+    "showMore": "Show more",
+    "collapse": "Collapse"
   }
 }

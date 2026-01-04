@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
-import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Button } from "../../components/ui/button";
+import { UnauthorizedError } from "@/lib/errors";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { Button } from "../../components/ui/button";
 
 export default function Error({
   error,
@@ -16,10 +17,63 @@ export default function Error({
   const t = useTranslations('error');
   
   useEffect(() => {
-    // Log the error to an error reporting service
+    // Check if it's an unauthorized error
+    const isUnauthorized = 
+      error instanceof UnauthorizedError ||
+      error?.name === "UnauthorizedError" ||
+      error?.digest === "UNAUTHORIZED" ||
+      error?.message === "UNAUTHORIZED";
+
+    if (isUnauthorized) {
+      console.log("Unauthorized error detected, redirecting to login...");
+      
+      // Clear cache
+      if (typeof window !== 'undefined') {
+        sessionStorage.clear();
+        try {
+          localStorage.clear(); // Clear all localStorage
+        } catch (e) {
+          // Ignore
+        }
+      }
+      
+      const redirectUrl = process.env.NEXT_PUBLIC_LOGIN_URL as string;
+      console.log("Redirecting to:", redirectUrl);
+      window.location.replace(redirectUrl);
+      return;
+    }
+
+    // Log other errors
     console.error(error);
   }, [error]);
 
+  // Check if it's unauthorized error for rendering
+  const isUnauthorized = 
+    error instanceof UnauthorizedError ||
+    error?.name === "UnauthorizedError" ||
+    error?.digest === "UNAUTHORIZED" ||
+    error?.message === "UNAUTHORIZED";
+
+  // Show loading state while redirecting
+  if (isUnauthorized) {
+    return (
+      <div className={cn("flex min-h-screen items-center justify-center bg-background font-sans")}>
+        <main className={cn("flex flex-col items-center justify-center gap-6 text-center px-4")}>
+          <div className={cn("flex flex-col items-center gap-4")}>
+            <div className={cn("h-16 w-16 animate-spin rounded-full border-4 border-primary border-t-transparent")}></div>
+            <h2 className={cn("text-2xl font-semibold text-foreground")}>
+              Redirecting to login...
+            </h2>
+            <p className={cn("text-muted-foreground")}>
+              Please wait...
+            </p>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // Normal error UI
   return (
     <div className={cn("flex min-h-screen items-center justify-center bg-background font-sans")}>
       <main className={cn("flex flex-col items-center justify-center gap-6 text-center px-4")}>
@@ -63,4 +117,3 @@ export default function Error({
     </div>
   );
 }
-

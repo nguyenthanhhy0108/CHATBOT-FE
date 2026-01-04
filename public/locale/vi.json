@@ -60,5 +60,9 @@
     "collapseSidebar": "Thu gọn thanh bên",
     "expandSidebar": "Mở rộng thanh bên",
     "mmlabLogo": "Logo MMLAB"
+  }, 
+  "chatUrls": {
+    "showMore": "Xem thêm",
+    "collapse": "Thu gọn"
   }
 }

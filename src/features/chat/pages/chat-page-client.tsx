@@ -3,10 +3,11 @@
 import { ChatBox } from "@/features/chat/components/chat-box/chat-box";
 import { InitialChatBox } from "@/features/chat/components/chat-box/initial-chat-bot";
 import { ChatContainer } from "@/features/chat/components/chat-container";
-import { useEffect, useState } from "react";
-import { useChat, type ChatMessage } from "@/features/chat/queries/use-chat";
-import { useRouter, usePathname } from "@/i18n/navigation";
-import { useChatHistory } from "@/features/chat/queries/use-chat-history";
+import { useChat } from "@/features/chat/queries/internal/use-chat";
+import { useChatHistory } from "@/features/chat/queries/internal/use-chat-history";
+import { useRouter } from "@/i18n/navigation";
+import { ChatMessage } from "@/types/external/chat";
+import { useCallback, useEffect, useState } from "react";
 
 type ChatPageClientProps = {
   initialSessionId?: string;
@@ -14,34 +15,50 @@ type ChatPageClientProps = {
 
 export function ChatPageClient({ initialSessionId }: ChatPageClientProps) {
   const router = useRouter();
-  const pathname = usePathname();
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [sessionId, setSessionId] = useState<string | null>(initialSessionId ?? null);
+  const [isHistoryLoaded, setIsHistoryLoaded] = useState(false);
 
   const chatMutation = useChat();
-  const { data: historyMessages, isSuccess: isHistoryLoaded } = useChatHistory(sessionId);
+  
+  const shouldFetch = !!initialSessionId && !isHistoryLoaded;
+  const { data: historyMessages } = useChatHistory(shouldFetch ? initialSessionId : null);
 
-  // 如果从带 sessionId 的路由进入，将来可以在这里根据 sessionId 预加载历史消息
+  console.log('Component render:', { 
+    sessionId, 
+    initialSessionId, 
+    messagesCount: messages.length,
+    isHistoryLoaded,
+    shouldFetch
+  });
+
   useEffect(() => {
-    if (initialSessionId) {
+    if (historyMessages && historyMessages.length > 0 && !isHistoryLoaded) {
+      console.log('Loading history:', historyMessages);
+      setMessages(historyMessages);
+      setIsHistoryLoaded(true);
+    }
+  }, [historyMessages, isHistoryLoaded]);
+
+  useEffect(() => {
+    if (initialSessionId && initialSessionId !== sessionId) {
       setSessionId(initialSessionId);
     }
   }, [initialSessionId]);
 
-  // 当处于某个会话页面且历史消息加载成功时，初始化本地消息列表
-  useEffect(() => {
-    if (isHistoryLoaded && historyMessages && historyMessages.length > 0) {
-      setMessages(historyMessages);
-    }
-  }, [isHistoryLoaded, historyMessages]);
-
-  const handleSubmit = (value: string) => {
+  const handleSubmit = useCallback((value: string) => {
     const trimmed = value.trim();
     if (!trimmed) return;
 
-    // 先把用户消息乐观加入本地列表
-    setMessages((prev) => [...prev, { role: "user", content: trimmed }]);
+    const userMessage: ChatMessage = { 
+      role: "user", 
+      content: trimmed, 
+      urls: [] 
+    };
+    
+    // Optimistic update
+    setMessages((prev) => [...prev, userMessage]);
 
     chatMutation.mutate(
       {
@@ -50,33 +67,32 @@ export function ChatPageClient({ initialSessionId }: ChatPageClientProps) {
       },
       {
         onSuccess: (data) => {
-          // 用后端返回的 sessionId 更新当前会话
-          if (data.sessionId) {
-            setSessionId(data.sessionId);
+          console.log('Chat response:', data);
 
-            // 使用 locale-aware 的 router，直接 push 相对路径，Next-intl 会自动加上当前 locale 前缀
-            // 目标最终为: /{locale}/chat/{sessionId} 例如 /en/chat/xxx
-            router.push(`/chat/${data.sessionId}`);
+          if (data.sessionId && !sessionId) {
+            setSessionId(data.sessionId);
+            setIsHistoryLoaded(true);
+            router.replace(`/chat/${data.sessionId}`);
           }
 
-          // 后端只返回当前 AI 回复，不返回整个历史
-          // 在本地消息列表中追加一条 assistant 消息
+          // Add assistant message
           setMessages((prev) => [
             ...prev,
             {
               role: "assistant",
               content: data.message,
-            },
+              urls: data.urls,
+            } as ChatMessage,
           ]);
         },
         onError: (error) => {
-          // 失败时简单地移除刚刚添加的用户消息，保持 UI 干净
+          // Rollback optimistic update
           setMessages((prev) => prev.slice(0, -1));
-          console.error(error);
+          console.error('Chat error:', error);
         },
       },
     );
-  };
+  }, [sessionId, chatMutation, router]);
 
   return (
     <div className="h-full w-full flex flex-col">
